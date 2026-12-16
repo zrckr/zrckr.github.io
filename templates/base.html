@@ -1,0 +1,57 @@
+<!doctype html>
+{% set site_lang = lang | default(value=config.default_language) %}
+{% set homepage_url = get_url(path='@/_index.md', lang=site_lang) %}
+{% set about_url = get_url(path='@/about/_index.md', lang=site_lang) %}
+{% set projects_url = get_url(path='@/projects/_index.md', lang=site_lang) %}
+{% set show_feed = site_lang == config.default_language and config.generate_feeds %}
+<html lang="{{ site_lang }}">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <link id="site-favicon" rel="icon" type="image/svg+xml" sizes="any" href="{{ get_url(path='favicon.svg', cachebust=true) }}" data-dark-href="{{ get_url(path='favicon-dark.svg', cachebust=true) }}">
+  <script src="{{ get_url(path='site.js', cachebust=true) }}"></script>
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
+  {% if show_feed %}
+  {% for feed in config.feed_filenames %}
+  <link rel="alternate" href="{{ get_url(path=feed) }}" type="{% if feed == 'atom.xml' %}application/atom+xml{% else %}application/rss+xml{% endif %}" title="{{ config.title }}">
+  {% endfor %}
+  {% endif %}
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="site-brand-link" href="{{ homepage_url }}" {% if current_url is defined and current_url==homepage_url %} aria-current="page" {% endif %}>
+      <span class="site-title">{{ config.title }}</span>
+    </a>
+    <div class="site-menu">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ about_url }}" {% if current_url is defined and current_url==about_url %} aria-current="page" {% endif %}>{{ trans(key="about", lang=site_lang) }}</a>
+        <a href="{{ projects_url }}" {% if current_url is defined and current_url==projects_url %} aria-current="page" {% endif %}>{{ trans(key="projects", lang=site_lang) }}</a>
+        {% if config.extra.header_links or show_feed %}
+        <div class="site-nav-resources">
+          {% for link in config.extra.header_links | default(value=[]) %}
+          <a href="{{ link.url }}">{% if link.label_key is defined %}{{ trans(key=link.label_key, lang=site_lang) }}{% else %}{{ link.label }}{% endif %}</a>
+          {% endfor %}
+          {% if show_feed %}
+          <a href="{{ get_url(path=config.feed_filenames[0]) }}">{% if config.feed_filenames[0] == 'atom.xml' %}Atom{%
+            else %}RSS{% endif %}</a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden></button>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+  <footer class="site-footer">
+    <hr>
+    <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"></a>
+  </footer>
+</body>
+
+</html>

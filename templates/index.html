@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 id="articles">{{ trans(key="posts", lang=lang) }}</h1>
+{% include "archive.html" %}
+{% if not section.pages %}
+<p>{{ trans(key="empty_archive", lang=lang) }}</p>
+{% endif %}
+{% endblock content %}

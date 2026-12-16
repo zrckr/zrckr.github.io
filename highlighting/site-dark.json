@@ -1,0 +1,46 @@
+{
+  "name": "site-dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1E1E1E",
+    "editor.foreground": "#D4D4D4"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#929CA9" }
+    },
+    {
+      "scope": ["keyword", "storage"],
+      "settings": { "foreground": "#47A2ED" }
+    },
+    {
+      "scope": ["keyword.control"],
+      "settings": { "foreground": "#CE9BD3" }
+    },
+    {
+      "scope": ["keyword.operator"],
+      "settings": { "foreground": "#D4D4D4" }
+    },
+    {
+      "scope": ["entity.name.type", "entity.name.namespace", "support.type", "support.class"],
+      "settings": { "foreground": "#47CCB1" }
+    },
+    {
+      "scope": ["variable", "meta.definition.variable"],
+      "settings": { "foreground": "#8CD7FF" }
+    },
+    {
+      "scope": ["entity.name.function", "support.function"],
+      "settings": { "foreground": "#E6E6AA" }
+    },
+    {
+      "scope": ["string", "punctuation.definition.string"],
+      "settings": { "foreground": "#CD9069" }
+    },
+    {
+      "scope": ["constant.numeric"],
+      "settings": { "foreground": "#B5CEA8" }
+    }
+  ]
+}

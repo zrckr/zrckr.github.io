@@ -1,0 +1,11 @@
+# Zola output
+/public/
+/artifacts/
+
+# Windows
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/

@@ -1,0 +1,22 @@
+{% if section.ancestors and section.subsections %}
+<ul class="archive">
+  {% for path in section.subsections %}
+  {% set subsection = get_section(path=path, metadata_only=true) %}
+  <li><a href="{{ subsection.permalink }}">{{ subsection.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if section.pages %}
+<ul class="archive archive-posts">
+  {% for post in section.pages %}
+  <li>
+    {% if post.date %}
+    <time datetime="{{ post.date }}">{{
+      <post_date value={post.date} /> }}
+    </time>
+    {% endif %}
+    <a href="{{ post.permalink }}">{{ post.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

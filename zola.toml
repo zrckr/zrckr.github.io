@@ -1,0 +1,34 @@
+# The URL the site will be built for
+base_url = "https://example.com"
+title = "Zerocker's Imps"
+default_language = "en"
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = false
+
+# Whether to build a search index to be used later on by a JavaScript library
+build_search_index = false
+
+[markdown]
+bottom_footnotes = true
+
+[markdown.highlighting]
+light_theme = "light-plus"
+dark_theme = "site-dark"
+extra_themes = ["highlighting/site-dark.json"]
+add_color_scheme = false
+
+[translations]
+posts = "Posts"
+empty_archive = "No posts yet."
+about = "About"
+projects = "Projects"
+email = "Email"
+
+[extra]
+header_links = [
+  { label = "GitHub", url = "https://github.com/zrckr" },
+  { label_key = "email", url = "mailto:zerocloude@gmail.com" },
+]
