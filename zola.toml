@@ -1,6 +1,6 @@
 # The URL the site will be built for
-base_url = "https://example.com"
-title = "Zerocker's Imps"
+base_url = "https://zrckr.github.io"
+title = "zerocker's imps"
 default_language = "en"
 generate_feeds = true
 feed_filenames = ["rss.xml"]
