@@ -24,7 +24,7 @@ add_color_scheme = false
 posts = "Posts"
 empty_archive = "No posts yet."
 about = "About"
-projects = "Projects"
+links = "Links"
 email = "Email"
 
 [extra]
