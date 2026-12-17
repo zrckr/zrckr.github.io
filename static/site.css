@@ -177,6 +177,12 @@ main::before {
     background-color: var(--body-background);
   }
 
+  body {
+    width: 100%;
+    padding-inline: 1rem;
+    font-size: 1.25rem;
+  }
+
   .site-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -194,6 +200,7 @@ main::before {
     grid-row: 2;
     grid-column: 1 / -1;
     column-gap: 0.5rem;
+    font-size: 1.125rem;
   }
 
   .site-nav-resources {
@@ -321,10 +328,6 @@ article>header>h1 {
   margin-top: 0;
 }
 
-article>header>h1 {
-  font-size: 1.25rem;
-}
-
 p,
 ul,
 ol {
@@ -348,6 +351,16 @@ h1+.archive:not(.archive-posts) {
 }
 
 @media (width <=44rem) {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: 1.5rem;
+  }
+
   .archive li {
     margin-bottom: 0.75rem;
   }
