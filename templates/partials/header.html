@@ -1,0 +1,43 @@
+<header class="site-header">
+  <a class="site-brand-link" href="{{ homepage_url }}" {% if current_url is defined and current_url==homepage_url %}aria-current="page" {% endif %}>
+    <span class="site-title">{{ config.title }}</span>
+  </a>
+
+  <div class="site-menu">
+    <nav class="site-nav" aria-label="{{ t.navigation }}">
+      {% for name in ["about", "links"] %}
+      {% set nav_section = get_section(path=name ~ '/_index.md', lang='en', metadata_only=true) %}
+      {% set nav_url = nav_section.permalink %}
+      {% if nav_section.translations | length > 1 %}
+      {% if nav_section.translations[0].lang == site_lang %}
+      {% set nav_url = nav_section.translations[0].permalink %}
+      {% elif nav_section.translations[1].lang == site_lang %}
+      {% set nav_url = nav_section.translations[1].permalink %}
+      {% endif %}
+      {% endif %}
+      <a href="{{ nav_url }}" {% if current_url is defined and current_url==nav_url %}aria-current="page" {% endif %}>{{ t[name] }}</a>
+      {% endfor %}
+
+      {% if config.extra.header_links or show_feed %}
+      <div class="site-nav-resources">
+        {% for link in config.extra.header_links | default(value=[]) %}
+        <a href="{{ link.url }}">{% if link.label_key is defined %}{{ t[link.label_key] }}{% else %}{{ link.label }}{% endif %}</a>
+        {% endfor %}
+        {% if show_feed %}
+        <a href="{{ homepage_url ~ feed_filenames[0] }}">{% if feed_filenames[0] == 'atom.xml' %}Atom{% else %}RSS{% endif %}</a>
+        {% endif %}
+      </div>
+      {% endif %}
+
+    </nav>
+
+    <div class="site-controls">
+      <button type="button" class="theme-toggle" aria-label="{{ t.dark_mode }}" data-switch-to-light="{{ t.switch_to_light }}" data-switch-to-dark="{{ t.switch_to_dark }}" aria-pressed="false" hidden></button>
+      {% for translation in translations %}
+      {% if translation.lang != site_lang %}
+      <a class="language-toggle" href="{{ translation.permalink }}" hreflang="{{ translation.lang }}" aria-label="{{ t.switch_language }}" title="{{ t.switch_language }}"></a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</header>

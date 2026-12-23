@@ -11,11 +11,12 @@
   {% for post in section.pages %}
   <li>
     {% if post.date %}
-    <time datetime="{{ post.date }}">{{
-      <post_date value={post.date} /> }}
-    </time>
+    <time datetime="{{ post.date }}">{{ <post_date value={post.date} language={lang} /> }}</time>
     {% endif %}
     <a href="{{ post.permalink }}">{{ post.title }}</a>
+    {% if post.description %}
+    <p class="archive-description">{{ post.description }}</p>
+    {% endif %}
   </li>
   {% endfor %}
 </ul>

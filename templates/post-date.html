@@ -1,3 +1,7 @@
-{% component post_date(value) -%}
+{% component post_date(value, language) -%}
+  {% if language == "ru" %}
+  {{ value | date(format="d MMM y", locale="ru") }}
+  {% else %}
   {{ value | date(format="%b %-d, %Y") }}
+  {% endif %}
 {%- endcomponent post_date %}

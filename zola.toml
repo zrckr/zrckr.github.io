@@ -20,12 +20,10 @@ dark_theme = "site-dark"
 extra_themes = ["highlighting/site-dark.json"]
 add_color_scheme = false
 
-[translations]
-posts = "Posts"
-empty_archive = "No posts yet."
-about = "About"
-links = "Links"
-email = "Email"
+[languages.ru]
+title = "чёрточки зеро"
+generate_feeds = true
+feed_filenames = ["rss.xml"]
 
 [extra]
 header_links = [

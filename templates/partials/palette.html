@@ -1,0 +1,12 @@
+{% if page is defined and page.extra.palette is defined %}
+
+{% set palette = page.extra.palette %}
+style="
+{% if palette.light is defined %}--light: {{ palette.light }};{% endif %}
+{% if palette.dark is defined %}--dark: {{ palette.dark }};{% endif %}
+{% if palette.light_accent is defined %}--light-accent: {{ palette.light_accent }};{% endif %}
+{% if palette.dark_accent is defined %}--dark-accent: {{ palette.dark_accent }};{% endif %}
+{% if palette.light_silhouette is defined %}--light-silhouette: {{ palette.light_silhouette }};{% endif %}
+{% if palette.dark_silhouette is defined %}--dark-silhouette: {{ palette.dark_silhouette }};{% endif %}
+"
+{% endif %}

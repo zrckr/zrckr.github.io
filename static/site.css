@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: Selawik;
   src: url("fonts/selawik/selawk.ttf") format("truetype");
   font-style: normal;
@@ -22,29 +22,54 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik/Rubik.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Rubik;
+  src: url("fonts/rubik/Rubik-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
-  scrollbar-gutter: stable both-edges;
+  overflow-y: scroll;
+  scrollbar-color: var(--link-color) transparent;
   color: var(--text-color);
   background: var(--page-background);
   font-family: Selawik, sans-serif;
-  line-height: normal;
-  --text-color: light-dark(#111, #ccc);
-  --page-background: light-dark(#f5f5f0, #000000);
-  --body-background: light-dark(#ffffff, #181818);
-  --link-color: light-dark(#1c65bc, #47a2ed);
-  --visited-color: light-dark(#1756a9, #8cd7ff);
-  --rule-color: light-dark(#ccc, #3b3b3b);
-  --muted-color: light-dark(#595959, #a0a0a0);
-  --quote-rule-color: light-dark(#e8e8e8, #4a4a4a);
-  --image-border-color: light-dark(#111, #515151);
-  --inline-code-background: light-dark(#e1e1e1, #262626);
-  --code-background: light-dark(#f4f4f4, #1e1e1e);
-  --code-border-color: light-dark(#000, #515151);
+  --light: papayawhip;
+  --dark: black;
+  --light-accent: black;
+  --dark-accent: lightgray;
+  --light-silhouette: wheat;
+  --dark-silhouette: #303030;
+  --text-color: light-dark(var(--dark), var(--light));
+  --page-background: light-dark(var(--light), var(--dark));
+  --link-color: light-dark(var(--light-accent), var(--dark-accent));
+  --on-accent: var(--page-background);
+  --rule-color: gray;
+  --muted-color: light-dark(dimgray, lightgray);
+  --code-background: color-mix(in srgb, var(--text-color) 8%, var(--page-background));
+  --code-border-color: var(--rule-color);
+  --image-border-color: var(--rule-color);
+  --quote-rule-color: var(--link-color);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
+}
+
+:root:lang(ru) {
+  /* Чёртовы Unix'ы не имеют шрифт Segoe UI, поэтому обойдемся этим =/ */
+  font-family: 'Segoe UI', Rubik, sans-serif;
 }
 
 :root[data-theme="dark"] {
@@ -60,18 +85,19 @@
 body {
   display: flex;
   flex-direction: column;
-  width: min(60rem, calc(100% - 10rem));
   min-height: 100dvh;
-  margin: 0 auto;
-  padding: 0.5rem clamp(0.5rem, 2vw, 1rem);
-  background-color: var(--body-background);
+  margin: 0;
   overflow-wrap: anywhere;
 }
 
 main {
   position: relative;
   isolation: isolate;
-  flex-grow: 1;
+  flex: 1;
+  width: min(100%, 70rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1rem;
 }
 
 main::before {
@@ -79,77 +105,78 @@ main::before {
   z-index: -1;
   inset: 0;
   content: "";
-  background-color: var(--page-background);
-  mask: url("icons/lucide/logo.svg") right bottom / 300px auto no-repeat;
+  background-color: light-dark(var(--light-silhouette), var(--dark-silhouette));
+  mask: url("icons/lucide/logo.svg") right bottom / min(360px, 60%) auto no-repeat;
   pointer-events: none;
+}
+
+.site-header,
+.site-footer {
+  padding-block: 0.5rem;
+  padding-inline: max(1rem, calc((100% - 70rem) / 2 + 1rem));
 }
 
 .site-header {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 1rem;
-  margin-bottom: 2rem;
-  color: light-dark(var(--text-color), #f8f8f8);
-}
-
-.site-brand-link {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  max-width: 100%;
-}
-
-.site-logo {
-  flex: none;
+  gap: 0.35rem 0.85rem;
+  font-size: 1.125rem;
+  color: var(--on-accent);
+  background: var(--link-color);
 }
 
 .site-title {
-  font-size: 1.5rem;
   font-weight: 700;
-  text-transform: uppercase;
 }
 
-.site-menu {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  max-width: 100%;
-}
-
+.site-menu,
 .site-nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.875rem;
-  font-size: 1rem;
-  font-weight: 700;
+  gap: 0.35rem 0.85rem;
 }
 
 .site-nav-resources {
   display: contents;
 }
 
-.theme-toggle:not([hidden]) {
-  display: grid;
+.site-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.theme-toggle:not([hidden]),
+.language-toggle {
+  display: inline-grid;
   place-items: center;
 }
 
-.theme-toggle {
-  --header-icon: url("icons/lucide/moon.svg");
+.theme-toggle,
+.language-toggle {
   flex: none;
-  inline-size: 1.875rem;
-  block-size: 1.875rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   padding: 0;
   border: 0;
+  border-radius: 0.15rem;
   background: transparent;
   color: inherit;
   cursor: pointer;
 }
 
-.theme-toggle::before {
+.theme-toggle {
+  --header-icon: url("icons/lucide/moon.svg");
+}
+
+.language-toggle {
+  --header-icon: url("icons/lucide/globe.svg");
+}
+
+.theme-toggle::before,
+.language-toggle::before {
   content: "";
   inline-size: 1rem;
   block-size: 1rem;
@@ -161,112 +188,55 @@ main::before {
   --header-icon: url("icons/lucide/sun.svg");
 }
 
-@media (forced-colors: active) {
-  .theme-toggle::before {
-    forced-color-adjust: none;
-    background: ButtonText;
-  }
-}
-
-.theme-toggle:hover {
-  color: var(--link-color);
-}
-
 @media (width <=44rem) {
-  :root {
-    background-color: var(--body-background);
-  }
-
-  body {
-    width: 100%;
-    padding-inline: 1rem;
-    font-size: 1.25rem;
-  }
-
-  .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .site-brand-link {
-    justify-self: start;
-  }
-
   .site-menu {
-    display: contents;
+    flex: 1 1 100%;
   }
 
-  .site-nav {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    column-gap: 0.5rem;
-    font-size: 1.125rem;
-  }
-
-  .site-nav-resources {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: inherit;
-  }
-
-  .theme-toggle {
-    grid-row: 1;
-    grid-column: 2;
+  .site-controls {
+    flex-basis: 100%;
   }
 }
 
 a {
   color: var(--link-color);
-  text-underline-offset: 0.15em;
-}
-
-a:visited {
-  color: var(--visited-color);
+  font-style: italic;
+  text-underline-offset: 0.1em;
+  border-radius: 0.15rem;
 }
 
 a:hover {
-  color: var(--text-color);
-  text-decoration: underline;
+  color: var(--on-accent);
+  background-color: var(--link-color);
 }
 
 a:focus-visible,
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--link-color);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-a.site-brand-link,
-.site-nav a,
-.archive a,
-a.back-to-top {
+.site-header a {
   color: inherit;
-  text-decoration: none;
 }
 
-.site-brand-link:hover .site-title,
-.site-nav a:hover,
-.archive a:hover {
-  text-decoration: underline;
+.site-header a:hover,
+.theme-toggle:hover {
+  color: var(--link-color);
+  background-color: var(--on-accent);
 }
 
 .site-footer {
-  position: relative;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
-  min-block-size: 2rem;
-  margin-top: auto;
-  margin-bottom: 0.5rem;
-  padding-top: 0.75rem;
+  gap: 1rem;
+  color: var(--muted-color);
+  border-top: 1px solid var(--rule-color);
 }
 
-.site-footer>hr {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  margin: 0;
+.site-footer p {
+  margin-bottom: 0;
 }
 
 .back-to-top {
@@ -285,18 +255,13 @@ a.back-to-top {
   mask: url("icons/lucide/arrow-up.svg") center / contain no-repeat;
 }
 
-.back-to-top:focus-visible {
-  outline-offset: 1px;
-}
-
-a.back-to-top:hover {
-  color: var(--link-color);
-}
-
 @media (forced-colors: active) {
+
+  .theme-toggle::before,
+  .language-toggle::before,
   .back-to-top::before {
     forced-color-adjust: none;
-    background: LinkText;
+    background: ButtonText;
   }
 }
 
@@ -306,26 +271,47 @@ h3,
 h4,
 h5,
 h6 {
-  margin: 2ch 0 0.5em;
+  margin: 1.25em 0 0.5em;
+  line-height: 1.2;
   font-size: 1.25rem;
 }
 
-h1,
-h2,
-h3 {
+@media (width <=44rem) {
+  body {
+    font-size: 1.25rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: 1.5rem;
+  }
+}
+
+main>h1,
+article>header>h1 {
+  margin-top: 0.5em;
+}
+
+#articles,
+article>header>h1,
+.post-body h2,
+.post-body h3 {
   padding-bottom: 0.5em;
   border-bottom: 1px solid var(--rule-color);
   text-transform: uppercase;
 }
 
-h2,
-h3 {
+.post-body h2,
+.post-body h3 {
   width: fit-content;
 }
 
-main>h1,
-article>header>h1 {
-  margin-top: 0;
+p {
+  line-height: 1.5;
 }
 
 p,
@@ -337,63 +323,67 @@ ol {
 .archive {
   list-style: none;
   padding: 0;
-}
-
-h1+.archive:not(.archive-posts) {
   margin-top: 1em;
 }
 
 .archive li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.25em;
-  margin-bottom: 0.2rem;
-}
-
-@media (width <=44rem) {
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-size: 1.5rem;
-  }
-
-  .archive li {
-    margin-bottom: 0.75rem;
-  }
+  margin-bottom: 0.35em;
 }
 
 .archive a {
   font-weight: 700;
 }
 
-.archive-posts li {
-  display: grid;
-  grid-template-columns: 6em minmax(0, 1fr);
-  column-gap: 1em;
-}
-
-.archive-posts:lang(ru) {
+.archive-posts {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 1em;
+  column-gap: 1.25rem;
 }
 
-.archive-posts:lang(ru) li {
+.archive-posts li {
+  display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+  align-items: baseline;
+  row-gap: 0.15em;
+  margin-bottom: 0.75em;
 }
 
 .archive-posts a {
   grid-column: 2;
-  padding-bottom: 0.25em;
-  font-weight: 600;
+  justify-self: start;
+  font-style: normal;
+  text-decoration: none;
 }
 
-.archive-posts time,
+.archive-posts a:hover {
+  text-decoration: underline;
+}
+
+.archive-posts time {
+  grid-column: 1;
+  color: var(--muted-color);
+  white-space: nowrap;
+  font-style: italic;
+}
+
+.archive-description {
+  grid-column: 2;
+  margin: 0;
+  line-height: 1.35;
+}
+
+@media (width <=500px) {
+  .archive-posts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-posts a,
+  .archive-description {
+    grid-column: 1;
+  }
+}
+
 .post-date {
   color: var(--muted-color);
   white-space: nowrap;
@@ -444,12 +434,6 @@ blockquote {
   font-style: italic;
 }
 
-@media (width > 500px) {
-  blockquote {
-    text-align: justify;
-  }
-}
-
 blockquote cite {
   display: block;
   margin-top: 0.625rem;
@@ -470,7 +454,7 @@ code {
 :not(pre)>code {
   padding-inline: 0.3ch;
   border-radius: 0.5ch;
-  background: var(--inline-code-background);
+  background: var(--code-background);
   font-weight: 700;
 }
 

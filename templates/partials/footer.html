@@ -1,0 +1,9 @@
+<footer class="site-footer">
+  {% set generated_at = now() | date(format='%Y-%m-%dT%H:%M:%S%z', timezone='Asia/Tokyo') %}
+  <p>
+    (с) 2026 zerocker · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>
+    <br>
+    {{ t.generated_at }} <time datetime="{{ generated_at }}">{{ generated_at }}</time>
+  </p>
+  <a class="back-to-top" href="#" aria-label="{{ t.back_to_top }}" title="{{ t.back_to_top }}"></a>
+</footer>
