@@ -23,9 +23,9 @@ function init() {
   updateFavicon();
 
   document.addEventListener("DOMContentLoaded", () => {
-    for (const table of document.querySelectorAll(".post-body table:not(table table)")) {
+    for (const table of document.querySelectorAll(".page-content table:not(table table)")) {
       const scroll = document.createElement("div");
-      scroll.className = "post-table-scroll";
+      scroll.className = "table-scroll";
       table.before(scroll);
       scroll.append(table);
     }

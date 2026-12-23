@@ -4,6 +4,8 @@
 
 {% block content %}
   <h1>{{ section.title }}</h1>
-  {{ section.content | safe }}
+  <div class="page-content">
+    {{ section.content | safe }}
+  </div>
   {% include "archive.html" %}
 {% endblock content %}
