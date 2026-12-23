@@ -1,5 +1,8 @@
 <footer class="site-footer">
-  {% set generated_at = now() | date(format='%Y-%m-%dT%H:%M:%S%z', timezone='Asia/Tokyo') %}
+  {% set utc_seconds = now() | date(format='%s') | int %}
+
+  {# UTC+09:00 has a fixed offset, so no timezone database is needed. #}
+  {% set generated_at = (utc_seconds + 9 * 60 * 60) | date(format='%Y-%m-%dT%H:%M:%S+09:00') %}
   <p>
     (с) 2026 zerocker · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>
     <br>
