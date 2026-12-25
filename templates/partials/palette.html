@@ -1,11 +1,18 @@
-{% if page is defined and page.extra.palette is defined %}
-
-{% set palette = page.extra.palette %}
+{% if page is defined %}
+{% set palette = page.extra.palette | default(value=false) %}
+{% elif section is defined %}
+{% set palette = section.extra.palette | default(value=false) %}
+{% endif %}
+{% if palette is defined and palette %}
 style="
 {% if palette.light is defined %}--light: {{ palette.light }};{% endif %}
 {% if palette.dark is defined %}--dark: {{ palette.dark }};{% endif %}
+{% if palette.light_text is defined %}--light-text: {{ palette.light_text }};{% endif %}
 {% if palette.light_accent is defined %}--light-accent: {{ palette.light_accent }};{% endif %}
 {% if palette.dark_accent is defined %}--dark-accent: {{ palette.dark_accent }};{% endif %}
+--light-header: {{ palette.light_header | default(value="var(--light-accent)") }};
+--dark-header: {{ palette.dark_header | default(value="var(--dark-accent)") }};
+--header-text: {{ palette.header_text | default(value="var(--page-background)") }};
 {% if palette.light_silhouette is defined %}--light-silhouette: {{ palette.light_silhouette }};{% endif %}
 {% if palette.dark_silhouette is defined %}--dark-silhouette: {{ palette.dark_silhouette }};{% endif %}
 "

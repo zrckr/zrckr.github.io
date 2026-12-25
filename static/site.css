@@ -49,9 +49,13 @@
   --dark: black;
   --light-accent: black;
   --dark-accent: lightgray;
+  --light-header: #850303;
+  --dark-header: #034a85;
+  --header-text: var(--light-text);
   --light-silhouette: wheat;
   --dark-silhouette: #303030;
-  --text-color: light-dark(var(--dark), var(--light));
+  --light-text: #e9e2d8;
+  --text-color: light-dark(var(--dark), var(--light-text));
   --page-background: light-dark(var(--light), var(--dark));
   --link-color: light-dark(var(--light-accent), var(--dark-accent));
   --on-accent: var(--page-background);
@@ -117,6 +121,8 @@ main::before {
 }
 
 .site-header {
+  --link-color: light-dark(var(--light-header), var(--dark-header));
+  --on-accent: var(--header-text);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -459,6 +465,8 @@ code {
 }
 
 pre {
+  box-sizing: content-box;
+  max-inline-size: 80ch;
   overflow-x: auto;
   margin: 1.25rem 0;
   padding: 0.875rem 1rem;
